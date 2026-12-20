@@ -82,7 +82,7 @@ runs:
           if [ "${DRUPAL_VERSION%%.*}" -ge 12 ]; then
             # dr requires the list to be comma-delimited.
             MODULES=$(echo "$MODULES" | tr ' ' ',')
-            docker exec tripaldocker dr en $MODULES --no-interaction
+            docker exec tripaldocker vendor/bin/dr en $MODULES --no-interaction
           else
             docker exec tripaldocker drush en $MODULES --yes
           fi
