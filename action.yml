@@ -75,8 +75,17 @@ runs:
       - name: Install our package in Docker
         if: "${{ inputs.modules != '' }}"
         shell: bash
+        env:
+          DRUPAL_VERSION: ${{ inputs.drupal-version }}
+          MODULES: ${{ inputs.modules }}
         run: |
-          docker exec tripaldocker drush en ${{ inputs.modules }} --yes
+          if [ "${DRUPAL_VERSION%%.*}" -ge 12 ]; then
+            # dr requires the list to be comma-delimited.
+            MODULES=$(echo "$MODULES" | tr ' ' ',')
+            docker exec tripaldocker dr en $MODULES --no-interaction
+          else
+            docker exec tripaldocker drush en $MODULES --yes
+          fi
       # Detect the PHPUnit config based on Drupal version.
       - id: 'detect-phpunit-config'
         name: "Detect version of phpunit"
