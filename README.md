@@ -1,6 +1,6 @@
 # Test Tripal GitHub Action
 
-This repo provides a Github Action to make automated testing workflows for Tripal Extension modules easy! It will spin up a specialized docker container, install your module with it's dependencies.
+This repo provides a Github Action to make automated testing workflows for Tripal Extension modules easy! It will spin up a specialized docker container, and install your module with its dependencies.
 
 ## Features
 
@@ -119,7 +119,7 @@ jobs:
 
 ### `phpunit-config`
 
-**Optional** The phpunit.xml file to configure the tests. If left blank, we will try to locate it using the following patters: (1) phpunit.VER.xml (where VER is 9 for drupal 10.4/5; 10 for drupal 11.1; 11 for drupal 11.2+), (2) phpunit.xml.
+**Optional** The phpunit.xml file to configure the tests. If left blank, we will try to locate it using the following patterns: (1) phpunit.VER.xml (where VER is 9 for drupal 10.4/5; 10 for drupal 11.1; 11 for drupal 11.2+), (2) phpunit.xml.
 
 **Default Value:** *determined based on phpunit version*
 
