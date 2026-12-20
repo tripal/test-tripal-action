@@ -19,40 +19,26 @@ jobs:
           directory: TripalCultivate
           filter: testPreprocessPage
         php-version:
-          - '8.2'
           - '8.3'
           - '8.4'
           - '8.5'
         pgsql-version:
           - '18'
         drupal-version:
-          - '10.6.x'
-          - '11.3.x'
           - '11.4.x'
-          - '11.x-dev'
+          - '11.5.x'
+          - '12.0.x'
         exclude:
-          # Only Drupal 11.3+ supports PHP 8.5
-          - php-version: '8.5'
-            drupal-version: '10.6.x'
-          # Drupal 11+ requires PHP 8.3+
-          - php-version: '8.2'
-            drupal-version: '11.3.x'
-          - php-version: '8.2'
-            drupal-version: '11.4.x'
-          - php-version: '8.2'
-            drupal-version: '11.x-dev'
-          # Drupal 11.x is the bleeding edge so only run it on the latest php.
-          - php-version: '8.2'
-            drupal-version: '11.x-dev'
+          # Drupal 12+ requires PHP 8.5+
           - php-version: '8.3'
-            drupal-version: '11.x-dev'
+            drupal-version: '12.0.x'
           - php-version: '8.4'
-            drupal-version: '11.x-dev'
+            drupal-version: '12.0.x'
     steps:
       # To use this repository's private action,
       # you must check out the repository
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Clone Tripal for testing purposes
         run: |
           git clone https://github.com/${{ matrix.repo.id }}.git tmp
