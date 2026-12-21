@@ -22,7 +22,7 @@ jobs:
       # To use this repository's private action,
       # you must check out the repository
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Clone Repo for testing purposes
         run: |
           git clone https://github.com/${{ matrix.repo.id }}.git tmp
@@ -54,7 +54,7 @@ jobs:
       # To use this repository's private action,
       # you must check out the repository
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Clone Tripal for testing purposes
         run: |
           git clone https://github.com/${{ matrix.repo.id }}.git tmp
@@ -90,7 +90,7 @@ jobs:
       # To use this repository's private action,
       # you must check out the repository
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Clone Tripal for testing purposes
         run: |
           git clone https://github.com/${{ matrix.repo.id }}.git tmp
