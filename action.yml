@@ -80,7 +80,7 @@ runs:
           MODULES: ${{ inputs.modules }}
         run: |
           case "$DRUPAL_VERSION" in
-            10.6* | 11.3* | 11.4*)
+            10* | 11.0* | 11.1* | 11.2* | 11.3* | 11.4*)
               docker exec tripaldocker drush en $MODULES --yes ;;
             *)
               # dr requires the list to be comma-delimited.
