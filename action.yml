@@ -79,13 +79,14 @@ runs:
           DRUPAL_VERSION: ${{ inputs.drupal-version }}
           MODULES: ${{ inputs.modules }}
         run: |
-          if [ "${DRUPAL_VERSION%%.*}" -ge 12 ]; then
-            # dr requires the list to be comma-delimited.
-            MODULES=$(echo "$MODULES" | tr ' ' ',')
-            docker exec tripaldocker /var/www/drupal/vendor/bin/dr en $MODULES --no-interaction
-          else
-            docker exec tripaldocker drush en $MODULES --yes
-          fi
+          case "$DRUPAL_VERSION" in
+            10* | 11.0* | 11.1* | 11.2* | 11.3* | 11.4*)
+              docker exec tripaldocker drush en $MODULES --yes ;;
+            *)
+              # dr requires the list to be comma-delimited.
+              MODULES=$(echo "$MODULES" | tr ' ' ',')
+              docker exec tripaldocker /var/www/drupal/vendor/bin/dr en $MODULES --no-interaction ;;
+          esac
       # Detect the PHPUnit config based on Drupal version.
       - id: 'detect-phpunit-config'
         name: "Detect version of phpunit"
